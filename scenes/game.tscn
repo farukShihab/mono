@@ -1,0 +1,245 @@
+[gd_scene load_steps=12 format=3 uid="uid://cljfdghd7vh7c"]
+
+[ext_resource type="Script" uid="uid://cmah0okbgskqg" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://ybyxxn0gplal" path="res://scripts/deck.gd" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://dtobur75ymucv" path="res://Deck.png" id="3_lnu2h"]
+[ext_resource type="Script" uid="uid://b88ohansf7i4j" path="res://scripts/network_manager.gd" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://belsxr4mio8h1" path="res://scripts/relay_client.gd" id="5_iywne"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
+bg_color = Color(0.8509804, 0.2627451, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
+bg_color = Color(0.23921569, 0.49411765, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iywne"]
+bg_color = Color(0.2627451, 0.78039217, 0.41960785, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p57ef"]
+bg_color = Color(0.9411765, 0.827451, 0.30980393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5sy4"]
+bg_color = Color(0.94509804, 0.1764706, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
+bg_color = Color(0, 0.7254902, 0, 1)
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_right = 217.0
+offset_bottom = 260.0
+script = ExtResource("1_uwrxv")
+
+[node name="OpponentTop" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 233.0
+offset_top = -77.0
+offset_right = 817.0
+offset_bottom = -77.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = -60
+alignment = 1
+
+[node name="OpponentLeft" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 177.0
+offset_top = -34.0
+offset_right = 161.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = 1.5707964
+theme_override_constants/separation = -60
+alignment = 1
+
+[node name="OpponentRight" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 941.0
+offset_top = -113.0
+offset_right = 925.0
+offset_bottom = -113.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = 1.5707964
+theme_override_constants/separation = -60
+alignment = 1
+
+[node name="PlayerHand" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 177.0
+offset_top = 213.0
+offset_right = 761.0
+offset_bottom = 341.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = -60
+alignment = 1
+
+[node name="DiscardPile" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 486.0
+offset_top = 172.0
+offset_right = 422.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Deck" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.083000004
+anchor_top = 0.108
+anchor_right = 0.79600006
+anchor_bottom = 0.785
+offset_left = 0.071998596
+offset_top = -0.07999992
+offset_right = 0.0639801
+offset_bottom = -0.1000061
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_yqjtg")
+
+[node name="DeckButton" type="TextureButton" parent="Deck"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_lnu2h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="WildColorPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 479.0
+offset_top = 259.0
+offset_right = 669.0
+offset_bottom = 310.0
+
+[node name="ColorBox" type="HBoxContainer" parent="WildColorPanel"]
+layout_mode = 2
+
+[node name="RedButton" type="Button" parent="WildColorPanel/ColorBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_lnu2h")
+text = "Red
+"
+
+[node name="BlueButton" type="Button" parent="WildColorPanel/ColorBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_lbhrr")
+text = "Blue"
+
+[node name="GreenButton" type="Button" parent="WildColorPanel/ColorBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_iywne")
+text = "Green"
+
+[node name="YellowButton" type="Button" parent="WildColorPanel/ColorBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_p57ef")
+text = "Yellow"
+
+[node name="NetworkManager" type="Node" parent="."]
+script = ExtResource("4_lbhrr")
+
+[node name="SpawnPoints" type="Control" parent="."]
+anchors_preset = 0
+
+[node name="SpawnPoint1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1069, 88)
+
+[node name="SpawnPoint2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(336, 210)
+
+[node name="SpawnPoint3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(846, 272)
+
+[node name="SpawnPoint4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(156, 345)
+
+[node name="UnoButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1070.0
+offset_top = 523.0
+offset_right = 1115.0
+offset_bottom = 554.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_u5sy4")
+text = "UNO
+"
+
+[node name="UnoMessage" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="WinMessage" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="GotchaButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1054.0
+offset_top = 451.0
+offset_right = 1133.0
+offset_bottom = 482.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_gee14")
+text = "GOTCHA!"
+
+[node name="RelayClient" type="Node" parent="."]
+script = ExtResource("5_iywne")
+
+[node name="TurnTimer" type="Timer" parent="."]
+
+[node name="TurnTimerLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 11.0
+offset_right = 217.0
+offset_bottom = 34.0
+
+[node name="YourTurnLabel" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 570.0
+offset_top = 356.0
+offset_right = 610.0
+offset_bottom = 379.0
+text = "Your turn"

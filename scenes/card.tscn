@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3 uid="uid://ds5u7jnobhv27"]
+
+[ext_resource type="Script" uid="uid://dug23yv4u6exp" path="res://scripts/card.gd" id="1_d81rb"]
+
+[node name="Card" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 56.0
+offset_top = 28.0
+offset_right = 226.0
+offset_bottom = 267.0
+script = ExtResource("1_d81rb")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -162.0
+offset_bottom = -231.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardArt" type="TextureRect" parent="Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -70.0
+offset_bottom = -99.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 3
+
+[node name="CardValue" type="Label" parent="Button"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
